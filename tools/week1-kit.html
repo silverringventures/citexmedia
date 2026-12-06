@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Citex Week 1 Content</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a ready-to-post content kit a social media manager hands over
+   IDEA the brand's own system from the CITEX identity sheet: navy, off-white, charcoal
+   PICTURE the actual creatives, shown at phone size in swipeable strips, day by day
+   COLOUR navy #0A2342 band, off-white sheet, steel blue for reels and actions
+   TYPE Montserrat + Inter (brand fonts)
+   LAYOUT week strip under the title; then one section per day: creatives left, caption and specs right; stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1626);--ink:light-dark(#222222,#ecedf0);--mute:light-dark(#5b6170,#a2a8b8);--line:light-dark(#e1e4ec,#252b3d);--soft:light-dark(#F5F5F5,#122036);--blue:light-dark(#0A2342,#9fb9e3);--band:#0A2342;--tan:light-dark(#3E6CB0,#9fb9e3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+h3{font-size:18px;font-weight:700;margin:18px 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+.band{padding-block:clamp(26px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#fff;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px}
+.top p{color:#dfe5ff;font-size:17px;margin-top:12px}
+.week{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:26px}
+.week a{display:block;text-decoration:none;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:10px;min-height:96px}
+.week a:hover,.week a:focus-visible{background:rgba(255,255,255,.2);outline:none}
+.week b{display:block;font-size:15px}
+.week span{display:block;font-size:13px;color:#dfe5ff;line-height:1.35;margin-top:4px}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft)}
+.day{border-top:1px solid var(--line)}
+.dayhd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:18px}
+.dayhd .when{color:var(--mute);font-weight:600}
+.item{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;padding:20px 0;border-bottom:1px dashed var(--line)}
+.item:last-child{border-bottom:0}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:#fff;border-radius:5px;padding:3px 8px;margin-right:8px;vertical-align:3px}
+.t-reel{background:var(--tan)}.t-carousel{background:var(--blue)}.t-post{background:var(--ink);color:var(--bg)}.t-story{background:var(--mute)}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.strip figure{flex:none;margin:0;scroll-snap-align:start;width:clamp(200px,28vw,280px)}
+.strip.v figure{width:clamp(150px,18vw,200px)}
+.strip img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:var(--soft)}
+.strip figcaption{font-size:13px;color:var(--mute);margin-top:6px;overflow-wrap:anywhere}
+.ctrl{display:flex;gap:8px;margin-top:6px}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--soft)}
+.btn:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
+.cap{white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:12px;font:15px/1.5 Inter,sans-serif;margin:0}
+.tags{color:var(--blue);font-size:14px;margin:8px 0 0;overflow-wrap:anywhere}
+.meta{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;font-size:15px;margin:12px 0}
+.meta dt{color:var(--mute);font-weight:600}
+.meta dd{margin:0}
+.sheet{width:100%;border-collapse:collapse;font-size:15px}
+.sheet th,.sheet td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.sheet th{font-size:13px;color:var(--mute);font-weight:600}
+.sheet td:first-child{white-space:nowrap;font-weight:700;color:var(--tan)}
+.scroll{overflow-x:auto}
+details{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin-top:12px}
+details[open]{padding-bottom:12px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.note{font-size:14px;color:var(--mute)}
+ul.tight{margin:0;padding-left:20px}ul.tight li{margin-bottom:5px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:900px){.week{grid-template-columns:repeat(4,minmax(0,1fr))}.item{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}.sheet{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;white-space:normal}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <h1>CITEX: content for 7 to 14 Dec</h1>
+    <p>Everything for launch week is ready to post: 3 carousels, 1 single post, 4 reel covers with filming sheets, 7 story frames and 5 highlight covers. Images are sized for Instagram: 1080×1350 for feed posts, 1080×1920 for reels and stories.</p>
+    <nav class="week" id="week" aria-label="Days"></nav>
+  </div>
+</header>
+<nav class="scroll" aria-label="Sections">
+  <a href="#before">Before day 1</a><a href="#d7">Mon 7</a><a href="#d8">Tue 8</a><a href="#d9">Wed 9</a><a href="#d10">Thu 10</a><a href="#d11">Fri 11</a><a href="#d12">Sat 12</a><a href="#d13">Sun 13</a><a href="#d14">Mon 14</a><a href="#filming">Filming tips</a>
+</nav>
+
+<section class="band" id="before">
+  <div class="wrap grid2">
+    <div>
+      <h2>Before day 1 (by Sunday 6 Dec)</h2>
+      <ul class="tight" style="margin-top:12px">
+        <li>Switch to a Business account, category "Real Estate Agent", and add the phone, email and WhatsApp buttons.</li>
+        <li>Name field: <b>CITEX by Silverring Ventures</b>, as on your brand sheet. Adding "| Bangalore" helps people find you in search. Paste the bio below.</li>
+        <li>Upload the 5 highlight covers from your brand sheet: Projects, Locations, Insights, Tips, Ask Citex. Create each highlight from the "We're live" story on 7 Dec, then swap in the cover.</li>
+        <li><b>Brand:</b> every image uses the CITEX logo (redrawn as a sharp vector from your brand sheet), navy #0A2342, off-white #F5F5F5, charcoal #222222, Montserrat headings, Inter text and the line "Beyond Properties. Better Decisions." If you have the original logo file (SVG or PNG), send it and I'll swap it in.</li>
+        <li>Film the founder reel (Mon 7) and the carpet area reel (Mon 14) this weekend. Both need the most setup.</li>
+      </ul>
+      <h3>Bio</h3>
+      <pre class="cap" id="bio">Real Estate Advisory
+Beyond Properties. Better Decisions.
+🏢 Apartments | Villas | Plots | Investments
+🤝 Channel partner for trusted, RERA-registered builders
+📍 Bangalore & Beyond
+✅ Zero fees for buyers. No consultation fee, no brokerage
+👇 Talk to us on WhatsApp</pre>
+      <div class="ctrl"><button class="btn" data-copy="bio">Copy bio</button></div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Highlight covers</h3>
+      <p class="note">In this order: Projects, Locations, Insights, Tips, Ask Citex. Save carousels to Tips or Insights, area posts to Locations, and Wednesday Q&amp;A answers to Ask Citex.</p>
+      <div class="strip v" id="hl"></div>
+    </div>
+  </div>
+</section>
+
+<div id="days"></div>
+
+<section class="band" id="filming" style="background:var(--soft)">
+  <div class="wrap grid2">
+    <div>
+      <h2>Filming and editing basics</h2>
+      <ul class="tight" style="margin-top:12px">
+        <li>Shoot vertically (9:16) on a phone, 1080p or 4K at 30fps, facing a window or outdoors in soft morning or evening light.</li>
+        <li>Use a clip-on lapel mic (about ₹1,000 to 2,500). Clear sound matters more than the camera.</li>
+        <li>Edit in Instagram's Edits app or CapCut. Turn on auto-captions, then fix spellings of local names (Thanisandra, Sarjapur, Kanakapura).</li>
+        <li>Keep the important text in the middle of the frame. Instagram covers the top and bottom with buttons.</li>
+        <li>End every reel with the end card (2 seconds). When posting, upload the matching cover from this kit and turn on "Show in profile grid".</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Posting checklist</h3>
+      <ul class="tight">
+        <li>Add the location tag "Bengaluru, Karnataka" to every post.</li>
+        <li>Paste the alt text into Advanced settings → Accessibility. This also helps Instagram search.</li>
+        <li>Post the "first comment" yourself within a minute of posting.</li>
+        <li>Stay online for 30 minutes after posting and reply to every comment.</li>
+        <li>Reshare each feed post to Stories within 2 hours.</li>
+      </ul>
+      <h3>Reel end card</h3>
+      <div class="strip v"><figure><img src="images/09-reel-end-card.png" alt="End card: CITEX by Silverring Ventures logo, 'Honest home-buying help for Bengaluru', Follow @citexrealty" loading="lazy" width="1080" height="1920"><figcaption>09-reel-end-card.png</figcaption></figure></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap"><p class="note" style="max-width:none">Photos: free stock images from Pexels (free for commercial use, no attribution required) by Kushan Perera, Fotographiya Wedding Photography, RDNE Stock project, Umar Andrabi, kazuyoshi sakamoto, Kampus Production, Soumik Das, Pavel Danilyuk, Max Vakhtbovych, Dextar Studio, Yan Krukau, Eyecon Design, Ketut Subiyanto, Aditya Oberai, grayom and Erik Mclean. The source of every photo is listed in photo-sources.csv. Over time, replace them with your own photos of the team, site visits and partner projects.</p>Content kit for CITEX by Silverring Ventures, launch week 7 to 14 Dec 2026. All file names match the image pack. Logo, colours and fonts follow the CITEX by Silverring Ventures identity sheet.</div></footer>
+
+<script>
+{
+const TAGS={
+  Brand:"#CitexRealty #BangaloreRealEstate #NammaBengaluru #BengaluruHomes #BangaloreProperty #HomeBuying #RealEstateConsultant",
+  Buyers:"#CitexRealty #FirstHomeBuyer #HomeBuyingTips #BangaloreRealEstate #RERA #PropertyInvestment #NammaBengaluru",
+  Areas:"#CitexRealty #Whitefield #SarjapurRoad #NorthBangalore #Hebbal #KanakapuraRoad #BangaloreRealEstate #BengaluruHomes",
+  Culture:"#CitexRealty #BangaloreLife #NammaBengaluru #HouseHunting #BengaluruDiaries #RealEstateHumor"
+};
+const range=(pre,n)=>Array.from({length:n},(_,i)=>`${pre}-${i+1}.png`);
+const HL=["projects","locations","insights","tips","ask"].map((k,i)=>`17-highlight-${i+1}-${k}.png`);
+
+const DAYS=[
+{id:"d7",label:"Mon 7 Dec",short:"Launch day: 3 posts + story",items:[
+ {f:"post",title:"Namaskara, Bengaluru",time:"Post 1 of 3 at 7:00 pm",imgs:["01-dec07-post-hello-bengaluru.png"],
+  alt:"Photo of a smiling, well-dressed couple, the man in a suit and the woman in a pink saree, in a garden, with a navy overlay. Text: Namaskara, Bengaluru. Premium homes in Bengaluru, from builders you can trust. Beyond Properties. Better Decisions. CITEX by Silverring Ventures.",
+  cap:`Namaskara, Bengaluru! 👋
+
+We're CITEX by Silverring Ventures, a real estate advisory team working with trusted, RERA-registered builders across the city.
+
+Buying a home here is exciting, and it can also be confusing: dozens of projects, a dozen micro-markets and a lot of fine print. We're here to make it simpler and more honest.
+
+Beyond properties, better decisions. Follow along for:
+🏙️ Area guides for Namma Bengaluru
+📄 Plain-English help with documents and costs
+🏡 Handpicked projects from builders we trust
+
+Tell us in the comments: which part of Bangalore do you call home? 👇`,tags:"Brand",first:"Which area are you from? We'll feature the most-mentioned one in our next area guide 🙌"},
+ {f:"carousel",title:"What Citex does, in 6 slides",time:"Post 2 of 3 at 7:10 pm",pre:"02-dec07-carousel-what-we-do",n:6,
+  alt:"Six-slide carousel. 1: Here's how Citex helps. 2: We shortlist for you, from 100+ projects to 3 to 5. 3: Only trusted, RERA-registered builders. 4: We come on site visits with you. 5: We help with the paperwork. 6: Zero fees for home buyers, no consultation fee and no brokerage. WhatsApp us via the link in bio.",
+  cap:`What exactly does a real estate consultant do? Swipe ➡️
+
+Think of us as your guide through the Bangalore property market, from "where should I even look?" to getting the keys 🔑
+
+1️⃣ We shortlist the few projects that truly fit you
+2️⃣ We only work with trusted, RERA-registered builders
+3️⃣ We come on site visits with you
+4️⃣ We help with the paperwork until registration day
+
+Our service is completely free for buyers: no consultation fee, no brokerage. Tap the link in bio to WhatsApp us.
+
+Save this for when you start your home search 🔖`,tags:"Brand",first:"Which step matters most to you: 1, 2, 3 or 4?",check:"Confirm slide 5 (home-loan support, registration guidance) matches Citex's services."},
+ {f:"reel",title:"Why we started Citex (founder story)",time:"Post 3 of 3 at 7:20 pm · about 30 seconds",imgs:["03-dec07-reel-founder-story-cover.png"],v:true,
+  alt:"Founder of CITEX speaking to camera about why the company was started.",
+  sheet:[["0–3s","Founder to camera, outdoors with apartment towers behind. Medium close-up.","\"I've seen too many people in Bangalore buy the wrong home.\"","Too many people buy the wrong home"],
+         ["3–10s","Founder keeps talking, slow push-in.","\"A friend waited three extra years for possession. Another ended up with a two-hour commute.\"","3 years late · 2-hour commute"],
+         ["10–20s","B-roll: walking a site, flipping through documents, a handshake at the office.","\"So we started Citex. We work only with trusted builders, and we tell you the truth, even when it means don't buy.\"","Only trusted builders. Only the truth."],
+         ["20–28s","Back to founder, smiling.","\"If you're planning to buy a home in Bangalore, follow us. We'll make it simpler.\"","Follow for honest home-buying help"],
+         ["28–30s","End card","None","None"]],
+  cap:`Every home buyer in Bangalore deserves an honest advisor. That's the whole reason Citex exists 🏡
+
+Have you, or someone you know, had a bad home-buying experience? Share it below. Your story could help someone avoid the same mistake 👇`,tags:"Brand",audio:"Original voice with a soft piano or lo-fi instrumental at low volume",first:"Pin this reel to your profile grid.",check:"Replace the two example stories with the founder's real ones."},
+ {f:"story",title:"Story: We're live",time:"8:00 pm, after the 3 posts",imgs:["10-dec07-story-were-live.png"],v:true,
+  steps:"Post the frame, add a 'New post' sticker linking to the brand post, then share the founder reel to Stories as a second frame. Save both to the 'Projects' highlight until project stories replace them."}
+]},
+{id:"d8",label:"Tue 8 Dec",short:"Channel partner carousel + quiz",items:[
+ {f:"carousel",title:"Does buying through a channel partner cost you more?",time:"1:00 pm",pre:"04-dec08-carousel-channel-partner",n:6,
+  alt:"Six-slide carousel explaining channel partners. A channel partner is an advisor authorised by builders. CITEX charges buyers nothing; partner builders pay CITEX, so the buyer pays the same price as walking in. What you pay CITEX: ₹0, always. Extra benefits and a checklist for picking a good advisor. Ends with: Still have questions? Comment or DM us.",
+  cap:`"If I use a consultant, will I end up paying more?" 🤔
+
+We hear this every week, so here's the honest answer. Swipe ➡️
+
+With CITEX, you pay nothing. No consultation fee, no brokerage. Our partner builders pay us, and you pay the same price you'd pay walking in yourself.
+
+What you get: comparisons, honest advice, negotiation help and someone in your corner until registration.
+
+Got a question we didn't answer? Drop it in the comments 👇
+
+Share this with a friend who's house-hunting 🏡`,tags:"Buyers",first:"Have you ever bought through a channel partner? How was it?"},
+ {f:"story",title:"Story: Quiz",time:"6:00 pm",imgs:["11-dec08-story-quiz.png"],v:true,
+  steps:"Add a Quiz sticker with the options You · The builder (correct) · Both. In the next frame, reshare the carousel with the text 'Answer's in here 👇'."}
+]},
+{id:"d9",label:"Wed 9 Dec",short:"Stories: Ask an advisor",items:[
+ {f:"story",title:"Story: Ask an advisor",time:"11:00 am question box · answers at 7:00 pm",imgs:["12-dec09-story-ask-an-advisor.png"],v:true,
+  steps:"Add a Questions sticker: 'Ask us anything about buying in Bangalore'. In the evening, answer 3 to 5 questions on camera, 15 seconds each, then save them to the 'Ask Citex' highlight. If few questions come in, answer common ones yourself: 'Is now a good time to buy?', 'How much down payment do I need?'"}
+]},
+{id:"d10",label:"Thu 10 Dec",short:"POV reel + commute poll",items:[
+ {f:"reel",title:"POV: your 14th site visit this month",time:"7:30 pm · 15 to 18 seconds",imgs:["05-dec10-reel-14th-site-visit-cover.png"],v:true,
+  alt:"Comedy reel about a tired home buyer on their 14th site visit, ending with a Citex advisor offering a short shortlist.",
+  sheet:[["0–2s","Team member walks into a sample flat, looking exhausted.","Trending audio, no voice","POV: it's your 14th site visit this month"],
+         ["2–6s","Close-up: forced smile while someone off-camera gestures grandly.","Trending audio","Sales team: 'Sir, this is the last unit left'"],
+         ["6–9s","Quick eye-roll at the camera.","Trending audio","Last week's project said the same 🙃"],
+         ["9–12s","Flipping through a pile of brochures.","Trending audio","Every brochure: '10 mins from the airport'"],
+         ["12–16s","Same person relaxed on a sofa; a Citex advisor hands over a single page.","Trending audio","Or… let someone shortlist the 3 that fit you"],
+         ["16–18s","End card","None","None"]],
+  cap:`Tag the friend who's on site visit number 14 😅👇
+
+House-hunting in Bangalore shouldn't feel like a full-time job. Follow @citexrealty for smarter shortlisting and honest advice.`,tags:"Culture",audio:"Pick a comedic audio from Instagram's Reels audio tab this week, ideally one with a 'tired' or 'not again' mood.",first:"Real question: how many site visits did you do before buying? 🏗️"},
+ {f:"story",title:"Story: Commute poll",time:"9:00 am (people are commuting)",imgs:["13-dec10-story-commute-poll.png"],v:true,
+  steps:"Add a Poll sticker with the options Under 30 min · 30–60 min · Over 1 hour. Share the result on Saturday morning to tease the commute reel."}
+]},
+{id:"d11",label:"Fri 11 Dec",short:"5 areas carousel + project story",items:[
+ {f:"carousel",title:"5 Bangalore areas to watch in 2027",time:"1:00 pm",pre:"06-dec11-carousel-micro-markets",n:7,
+  alt:"Seven-slide guide with a schematic map of Bangalore. It covers Whitefield, Sarjapur Road, North Bangalore, Hennur–Thanisandra and Kanakapura Road, with who each area suits best, two strengths and one thing to check. Ends with: Which area should we cover next?",
+  cap:`Save this before you start your home search 🔖
+
+Every part of Bangalore suits a different kind of buyer. Your office, your kids' school and your weekend life all matter.
+
+📍 Whitefield: for the ITPL and EPIP crowd
+📍 Sarjapur Road: for families on the ORR side
+📍 North Bangalore: airport corridor, long-term growth
+📍 Hennur–Thanisandra: next to Manyata Tech Park
+📍 Kanakapura Road: greener and calmer, on the Green Line
+
+Which area should we break down in detail next? Comment the name 👇`,tags:"Areas",first:"Most-commented area gets a full guide next week: prices, projects and commute times.",check:"Check the metro status lines before posting. The airport line is still under construction."},
+ {f:"story",title:"Story: Project spotlight (template)",time:"6:00 pm",imgs:["14-dec11-story-project-spotlight-template.png"],v:true,
+  steps:"Template to fill in Canva or Instagram: add a partner project's render, name, location, configurations and K-RERA number, plus a link sticker to WhatsApp. If no project is approved for promotion yet, skip this and reshare the carousel instead."}
+]},
+{id:"d12",label:"Sat 12 Dec",short:"Commute-rule reel",items:[
+ {f:"reel",title:"The 30-minute commute rule",time:"11:00 am · about 30 seconds",imgs:["07-dec12-reel-commute-rule-cover.png"],v:true,
+  alt:"Citex advisor shows how to check peak-hour commute times on Google Maps before shortlisting a home.",
+  sheet:[["0–3s","Advisor holds a phone up to the camera.","\"Before you buy a home in Bangalore, open Google Maps. Not the brochure.\"","Google Maps first. Brochure later."],
+         ["3–12s","Screen recording: set your office as the destination, choose 'Arrive by' Monday 9:00 am, enter 3 project locations.","\"Set your office, pick Monday 9 am, and check every project you're considering.\"","Office → 'Arrive by' Mon 9:00 am"],
+         ["12–22s","Screen recording of the results side by side (use real projects or blur the names).","\"Same budget. One is 25 minutes, one is 70. Which would you pick?\"","Project A: 25 min · Project B: 70 min"],
+         ["22–28s","Back to the advisor.","\"Test the commute at peak hour before you shortlist. Want our commute checklist? Comment MAPS.\"","Comment MAPS for the checklist"],
+         ["28–30s","End card","None","None"]],
+  cap:`The Bangalore home-buying hack nobody talks about: check your commute at 9 am on a Monday 🚗
+
+A home that saves you 1 hour a day gives you back about 250 hours a year. That's more than 10 full days ⏳
+
+Comment MAPS and we'll DM you our commute checklist 📩`,tags:"Areas",audio:"Original voice plus a light, upbeat trending track at low volume",first:"What's your current commute, honestly? 😅",check:"Reply to MAPS comments by hand this week with a short checklist (office, peak hour, 3 projects, metro option)."},
+ {f:"story",title:"Story: Behind the scenes",time:"Afternoon",steps:"No frame needed. Post a 10-second phone video of the team prepping for Sunday site visits: a folder of shortlists, a car ride or filter coffee. Add the text 'Site visit prep for tomorrow ☕'. Also share Thursday's commute poll result."}
+]},
+{id:"d13",label:"Sun 13 Dec",short:"Stories: site visit day",items:[
+ {f:"story",title:"Story: Site visit poll",time:"10:00 am",imgs:["15-dec13-story-site-visit-poll.png"],v:true,
+  steps:"Add a Poll sticker with the options Gated community · Standalone building. Through the day, post 2 or 3 short clips from client site visits (only with the client's permission, and no faces without consent). Save them to the 'Projects' highlight."}
+]},
+{id:"d14",label:"Mon 14 Dec",short:"Carpet area reel + quiz",items:[
+ {f:"reel",title:"Carpet vs built-up vs super built-up",time:"7:30 pm · about 32 seconds",imgs:["08-dec14-reel-carpet-area-cover.png"],v:true,
+  alt:"Advisor uses coloured tape on the floor of an empty flat to show the difference between carpet, built-up and super built-up area.",
+  sheet:[["Setup","Empty or sample flat. Three colours of masking tape: blue along the inside of the walls, orange around the outer walls and balcony, white for common areas (lift lobby).","None","None"],
+         ["0–4s","Advisor stands in the room, tape roll in hand.","\"Your 1,200 sq ft flat might have only about 900 sq ft you can actually walk on.\"","1,200 sq ft? Maybe 900 usable"],
+         ["4–12s","Top-down or wide shot of the blue tape inside the walls.","\"Carpet area: the usable floor inside your walls.\"","CARPET AREA = usable floor"],
+         ["12–18s","Pan to the orange tape covering the walls and balcony.","\"Built-up area adds the walls and balcony.\"","BUILT-UP = carpet + walls + balcony"],
+         ["18–26s","Walk out to the lobby, lift and clubhouse.","\"Super built-up adds your share of the lobby, lifts and clubhouse.\"","SUPER BUILT-UP = + common areas"],
+         ["26–32s","Back to the advisor.","\"Under RERA, builders must state the carpet area. Always compare price per carpet square foot.\"","Compare ₹ per CARPET sq ft"]],
+  cap:`The gap between these three numbers can be 25 to 35% of your flat 😳
+
+📏 Carpet area: what you actually walk on
+🧱 Built-up area: + walls and balcony
+🏢 Super built-up: + your share of the lobby, lifts and clubhouse
+
+Under RERA, builders must state the carpet area. Always compare projects on price per carpet sq ft.
+
+Save this 🔖 and send it to someone comparing flats right now.`,tags:"Buyers",audio:"Original voice",first:"Has a 'loading' surprise ever caught you out? Tell us 👇",check:"Ask a partner builder's sample flat team for permission to film there."},
+ {f:"story",title:"Story: Carpet area quiz",time:"8:30 pm, after the reel",imgs:["16-dec14-story-carpet-quiz.png"],v:true,
+  steps:"Add a Quiz sticker with the options Carpet (correct) · Built-up · Super built-up. In the next frame, reshare the reel."}
+]}
+];
+
+const FN={reel:"Reel",carousel:"Carousel",post:"Single post",story:"Story"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fig=(f,alt,v)=>`<figure><img src="images/${f}" alt="${esc(alt||f)}" loading="lazy" width="1080" height="${v?1920:1350}"><figcaption>${esc(f)}</figcaption></figure>`;
+let k=0;
+function item(it){
+  const id="i"+(k++);
+  const imgs=it.imgs||(it.pre?range(it.pre,it.n):[]);
+  const many=imgs.length>1;
+  const left=imgs.length?`<div><div class="strip${it.v?" v":""}" id="s-${id}">${imgs.map(f=>fig(f,it.alt,it.v)).join("")}</div>${many?`<div class="ctrl"><button class="btn" data-sc="${id}" data-d="-1" aria-label="Previous slide">← Prev</button><button class="btn" data-sc="${id}" data-d="1" aria-label="Next slide">Next →</button></div>`:""}</div>`:`<div class="box"><p style="margin:0">${esc(it.steps)}</p></div>`;
+  let right=`<div><h3 style="margin-top:0"><span class="tag t-${it.f}">${FN[it.f]}</span>${esc(it.title)}</h3><dl class="meta"><dt>When</dt><dd>${esc(it.time)}</dd>${it.audio?`<dt>Audio</dt><dd>${esc(it.audio)}</dd>`:""}${it.f==="story"&&imgs.length?`<dt>How</dt><dd>${esc(it.steps)}</dd>`:""}</dl>`;
+  if(it.cap){
+    const full=it.cap+"\n\n"+TAGS[it.tags];
+    right+=`<pre class="cap" id="c-${id}">${esc(full)}</pre><div class="ctrl"><button class="btn" data-copy="c-${id}">Copy caption + hashtags</button></div>
+    <dl class="meta"><dt>First comment</dt><dd>${esc(it.first)}</dd>${it.check?`<dt>Before posting</dt><dd>${esc(it.check)}</dd>`:""}</dl>
+    <details><summary>Alt text</summary><p id="a-${id}" style="margin:0 0 8px">${esc(it.alt)}</p><button class="btn" data-copy="a-${id}">Copy alt text</button></details>`;
+  }
+  right+=`</div>`;
+  let sheet="";
+  if(it.sheet) sheet=`<div style="grid-column:1/-1"><details open><summary>Filming sheet: ${esc(it.title)}</summary><div class="scroll"><table class="sheet stack"><thead><tr><th>Time</th><th>Shot</th><th>Voiceover</th><th>On-screen text</th></tr></thead><tbody>${it.sheet.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details></div>`;
+  return `<div class="item">${left}${right}${sheet}</div>`;
+}
+document.getElementById("days").innerHTML=DAYS.map((d,i)=>`<section class="band day" id="${d.id}"${i%2?' style="background:var(--soft)"':""}><div class="wrap"><div class="dayhd"><h2>${esc(d.label)}</h2><span class="when">${esc(d.short)}</span></div>${d.items.map(item).join("")}</div></section>`).join("");
+document.getElementById("week").innerHTML=DAYS.map(d=>`<a href="#${d.id}"><b>${esc(d.label)}</b><span>${esc(d.short)}</span></a>`).join("");
+document.getElementById("hl").innerHTML=HL.map(f=>fig(f,"Highlight cover",true)).join("");
+
+document.addEventListener("click",async e=>{
+  const c=e.target.closest("[data-copy]");
+  if(c){const t=document.getElementById(c.dataset.copy).textContent,o=c.textContent;
+    try{await navigator.clipboard.writeText(t);c.textContent="Copied"}catch(err){c.textContent="Select the text to copy"}
+    setTimeout(()=>c.textContent=o,1600);return}
+  const s=e.target.closest("[data-sc]");
+  if(s){const st=document.getElementById("s-"+s.dataset.sc),w=st.firstElementChild.getBoundingClientRect().width+12;st.scrollBy({left:w*+s.dataset.d,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+});
+document.addEventListener("keydown",e=>{
+  const st=e.target.closest&&e.target.closest(".strip");
+  if(st&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){st.scrollBy({left:(e.key==="ArrowRight"?1:-1)*(st.firstElementChild.getBoundingClientRect().width+12)})}
+});
+document.querySelectorAll(".strip").forEach(s=>s.tabIndex=0);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+photos/
+images/
+reels/tmp/
+reels/*.mp4
+node_modules/
