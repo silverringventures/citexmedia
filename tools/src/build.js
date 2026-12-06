@@ -415,6 +415,46 @@ add('w2-09-dec20-story-priorities-poll.png', pstory({ photo: '8819146', pos: '50
 
 add('w2-10-dec21-story-shortlist.png', story({ kick: 'Planning to buy in 2027?', title: 'Get a free shortlist of homes that fit you.', lead: 'Tell us your budget, office and must-haves. We will send 3 to 5 options from trusted builders.', sticker: 0, extra: `<div style="margin-top:30px;background:#fff;color:${C.blue};border-radius:24px;padding:34px 40px;font:700 50px/1.2 Montserrat,sans-serif">💬 Reply “SHORTLIST”</div><p style="margin-top:20px;font-size:34px;color:#c8d2e2">No fees for buyers. Ever.</p>` }), ...V);
 
+
+// ================= WEEK 3 (from 22 Dec 2026) =================
+const eastMap = `<svg width="936" height="560" viewBox="0 0 936 560" font-family="Inter">
+  <rect x="0" y="0" width="936" height="560" rx="24" fill="#fff" stroke="${C.line}" stroke-width="2"/>
+  <path d="M60 470 C220 430 300 330 420 300 S700 220 880 120" fill="none" stroke="${C.line}" stroke-width="26" stroke-linecap="round"/>
+  <path d="M60 470 C220 430 300 330 420 300 S700 220 880 120" fill="none" stroke="${C.tan}" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 0"/>
+  <path d="M80 300 L430 300" stroke="#7a5ea8" stroke-width="10" stroke-linecap="round"/>
+  <path d="M760 60 L800 500" stroke="${C.blue}" stroke-width="10" stroke-dasharray="18 12" stroke-linecap="round"/>
+  ${[[80, 300, 'KR Puram', 'start', -10, 48], [420, 300, 'Whitefield / Kadugodi', 'middle', 0, -34], [600, 232, 'Budigere Cross', 'middle', 0, -32], [800, 160, 'Hoskote', 'middle', -20, -32]].map(([x, y, n, a, dx, dy]) => `<circle cx="${x}" cy="${y}" r="16" fill="${C.blue}" stroke="#fff" stroke-width="5"/><text x="${x + dx}" y="${y + dy}" text-anchor="${a}" font-size="28" font-weight="800" fill="${C.ink}" style="paint-order:stroke;stroke:#fff;stroke-width:8px">${n}</text>`).join('')}
+  <g font-size="22" font-weight="600"><rect x="40" y="500" width="22" height="10" fill="#7a5ea8"/><text x="72" y="511" fill="${C.mute}">Purple Line metro</text>
+  <rect x="290" y="500" width="22" height="10" fill="${C.tan}"/><text x="322" y="511" fill="${C.mute}">Old Madras Rd / Whitefield–Hoskote Rd</text>
+  <rect x="780" y="500" width="22" height="10" fill="${C.blue}"/><text x="812" y="511" fill="${C.mute}">STRR</text></g>
+</svg>`;
+const w3a = [
+  pcover({ photo: '32355381', pos: '50% 40%', kick: 'Area guide #2', title: 'Whitefield to Hoskote: the east corridor, explained', size: 92, pg: '1/7' }),
+  inner({ pg: '2/7', kick: 'Where it is', title: 'Beyond Whitefield, towards Hoskote', visual: `<div style="margin-top:6px">${eastMap}</div>`, note: 'Schematic map, not to scale.' }),
+  inner({ pg: '3/7', kick: 'Who it suits', title: 'Best for', visual: bullets(['People working at ITPL, EPIP and the Whitefield tech parks', 'Families who want a bigger home for the same budget', 'Long-term buyers who can wait for the area to mature']) }),
+  inner({ pg: '4/7', kick: 'What is working', title: 'The connections', visual: bullets(['Purple Line metro already runs to Whitefield', 'STRR ring road and the Chennai expressway near Hoskote', 'Old Madras Road links to KR Puram and the city']) }),
+  inner({ pg: '5/7', kick: 'Why buyers look here', title: 'More home for the money', lead: 'Newer projects, larger layouts and usually a lower price per sq ft than Whitefield itself. Several big developers are building in this corridor.' }),
+  inner({ pg: '6/7', kick: 'Check before you buy', title: 'The honest part', visual: `<div class="list">${['Metro beyond Whitefield is only at study stage', 'Peak traffic at Kadugodi and Budigere Cross', 'Water source and drainage for the project', 'K-RERA registration before any token'].map(t => `<div class="row"><span class="tick" style="background:${C.tan}"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 6 V17 M15 23 V24" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></span><span>${t}</span></div>`).join('')}</div>` }),
+  cta({ pg: '7/7', title: 'Looking at East Bangalore?', lead: 'Comment EAST and we will send you our shortlist of RERA-registered homes in this corridor. Free for buyers.', button: 'Comment EAST' }),
+];
+w3a.forEach((h, i) => add(`w3-01-dec22-carousel-east-corridor-${i + 1}.png`, h, ...F));
+
+
+// ================= LAUNCH KIT (unscheduled; data in launch/launch.json) =================
+const L = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'launch', 'launch.json'), 'utf8'));
+const ph = (v, label) => v ? v : `[${label}]`;
+const isDraft = !L.rera || !L.agentRera;
+const draft = h => isDraft ? h.replace('</body>', `<div style="position:fixed;left:0;right:0;top:46%;background:#c0392b;color:#fff;font:800 44px Montserrat;text-align:center;padding:22px 0;transform:rotate(-8deg);z-index:99">DRAFT · awaiting K-RERA · do not post</div></body>`) : h;
+const reraLine = `K-RERA: ${ph(L.rera, 'project K-RERA no.')} · Agent: ${ph(L.agentRera, 'CITEX agent RERA no.')} · rera.karnataka.gov.in`;
+const lk = [
+  pcover({ photo: L.photo, pos: '50% 40%', kick: 'Now RERA-registered', title: `${ph(L.project, 'Project name')} by ${L.developer}`, size: 84, pg: '1/4' }),
+  inner({ pg: '2/4', kick: 'At a glance', title: ph(L.location, 'Location'), visual: bullets([`Homes: ${L.configs.filter(Boolean).join(', ') || '[configurations]'}`, `From ${ph(L.priceFrom, 'price, all-in?')}`, `Possession: ${ph(L.possession, 'RERA date')}`, `Land: ${ph(L.acres, 'acres')}`]), note: reraLine }),
+  inner({ pg: '3/4', kick: 'Why it is worth a look', title: 'Highlights', visual: bullets(L.highlights.map((h, i) => ph(h, 'highlight ' + (i + 1)))), note: reraLine }),
+  cta({ pg: '4/4', title: 'Want the price sheet and floor plans?', lead: 'Comment LAUNCH or DM us. We help you compare it with other RERA-registered homes nearby. Free for buyers.', button: 'Comment LAUNCH' }),
+];
+lk.forEach((h, i) => add(`launch-carousel-${i + 1}.png`, draft(h), ...F));
+add('launch-story.png', draft(pstory({ photo: L.photo, pos: '50% 40%', kick: 'New launch · East Bangalore', title: ph(L.project, 'Project name'), lead: `${L.configs.filter(Boolean).join(' · ') || '[configurations]'} from ${ph(L.priceFrom, 'price')}. Reply LAUNCH for the price sheet.`, extra: `<div style="position:absolute;left:80px;right:80px;bottom:150px;font:600 26px Inter;color:#fff;opacity:.9">${reraLine}</div>`, sticker: 0 })), ...V);
+
 (async () => {
   const b = await chromium.launch();
   const ctx = await b.newContext({ deviceScaleFactor: 1 });

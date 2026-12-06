@@ -21,3 +21,7 @@ Node.js with Playwright and Chromium, Python 3 with numpy and Pillow, ffmpeg.
 5. Upload finished JPG/MP4 files to the repository root; Metricool schedules them from their `raw.githubusercontent.com` links.
 
 `week1-kit.html` holds week 1's captions, first comments, alt text and hashtags.
+
+## Launch kit (My Home project, East Bangalore)
+Fill `launch/launch.json` (copy from tools/launch/launch.json next to src/), then `ONLY=launch- node src/build.js`.
+While `rera` or `agentRera` is empty, every image carries a red DRAFT banner. **Never post before both K-RERA numbers exist** (RERA Act s.3 and s.10).

@@ -1,0 +1,14 @@
+{
+  "_note": "Fill every field, then run: ONLY=launch- node src/build.js. Until rera and agentRera are filled, every image carries a DRAFT banner and must not be posted.",
+  "project": "",
+  "developer": "My Home Group",
+  "location": "Whitefield–Hoskote Road, East Bangalore",
+  "rera": "",
+  "agentRera": "",
+  "configs": ["", "", ""],
+  "priceFrom": "",
+  "possession": "",
+  "acres": "",
+  "highlights": ["", "", "", ""],
+  "photo": "32355381"
+}
