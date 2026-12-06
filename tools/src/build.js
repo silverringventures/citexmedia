@@ -356,11 +356,71 @@ add('16-dec14-story-carpet-quiz.png', story({ bg: 'white', kick: 'New reel is up
 // Highlight covers
 ['projects', 'locations', 'insights', 'tips', 'ask'].forEach((k, i) => add(`17-highlight-${i + 1}-${k}.png`, highlight(k), ...V));
 
+
+// ================= WEEK 2 (15–21 Dec 2026) =================
+const stat = ({ pg, kick, big, label, lead, note }) => inner({ pg, kick, title: `<span style="display:block;font-size:190px;line-height:1;color:${C.blue};letter-spacing:-.04em">${big}</span><span style="display:block;margin-top:34px;font-size:72px">${label}</span>`, lead, note });
+const w2a = [
+  pcover({ photo: '37695342', pos: '50% 40%', kick: 'Year-end review', title: 'Bengaluru housing in 2026, in 5 numbers', size: 100, pg: '1/7' }),
+  stat({ pg: '2/7', kick: 'Average price', big: '~₹9,350', label: 'per sq ft, citywide', lead: 'About 9% higher than a year earlier.', note: 'Source: Knight Frank India, H1 2026. Other trackers put it closer to ₹9,800.' }),
+  stat({ pg: '3/7', kick: 'Where buyers are', big: '₹1–2 Cr', label: 'the busiest budget band', lead: 'More homes sold in this range than any other, and ₹2 Cr+ homes grew fastest.', note: 'Industry market reports, 2026.' }),
+  stat({ pg: '4/7', kick: 'Where prices moved', big: 'North & East', label: 'led the price growth', lead: 'Yelahanka, the airport corridor, KR Puram and Whitefield saw the biggest jumps.', note: 'Various 2026 market reports. Growth differs project to project.' }),
+  stat({ pg: '5/7', kick: 'The rule that matters', big: 'e-khata', label: 'a final e-khata is needed to register', lead: 'Check it before you pay a token, not after.', note: 'Required for registration in Bengaluru since late 2024.' }),
+  stat({ pg: '6/7', kick: 'The metro to watch', big: '2027', label: 'target for the airport line', lead: 'Dates have moved before. Buy for today’s commute and treat the metro as a bonus.', note: 'BMRCL targets for the Blue Line. Timelines may change.' }),
+  cta({ pg: '7/7', title: 'Want the numbers for your area?', lead: 'Tell us where you are looking. We will share recent prices and projects. Free, as always.', button: 'DM us your area' }),
+];
+w2a.forEach((h, i) => add(`w2-01-dec15-carousel-bengaluru-2026-${i + 1}.png`, h, ...F));
+
+add('w2-02-dec15-story-prices-poll.png', pstory({ photo: '1276133', pos: '50% 50%', kick: 'Bangalore check-in', title: 'Did home prices in your area go up this year?', sticker: 0, extra: opts(['Yes, a lot', 'A little', 'Not really'], true, 'Reply with A, B or C, and your area') }), ...V);
+
+add('w2-03-dec16-reel-true-cost-cover.png', preel({ photo: '7045915', pos: '50% 50%', title: 'What a ₹1.5 Cr home really costs', size: 104, sub: 'The price tag is not the price you pay.' }), ...V);
+
+add('w2-04-dec17-story-ask-an-advisor.png', pstory({ photo: '4308099', pos: '55% 40%', kick: 'Every Wednesday', title: 'Ask an advisor', lead: 'Anything about buying a home in Bangalore.', sticker: 0, extra: `<div style="margin-top:20px;background:#fff;color:${C.blue};border-radius:28px;padding:40px 44px;font:700 52px/1.2 Montserrat,sans-serif">💬 Reply to this story with your question.</div><p style="margin-top:26px;font-size:38px;color:#c8d2e2">We’ll answer the best ones this week. Free, no obligation.</p>` }), ...V);
+
+const cmpRow = (k, a, b) => `<div style="display:grid;grid-template-columns:230px 1fr 1fr;gap:16px;align-items:stretch"><div style="font:700 32px/1.2 Montserrat,sans-serif;color:${C.mute};padding-top:22px">${k}</div><div style="background:#fff;border:2px solid ${C.line};border-radius:18px;padding:20px 22px;font:600 34px/1.25 Inter;color:${C.char}">${a}</div><div style="background:#fff;border:2px solid ${C.line};border-radius:18px;padding:20px 22px;font:600 34px/1.25 Inter;color:${C.char}">${b}</div></div>`;
+add('w2-05-dec17-story-rtm-vs-uc.png', story({ bg: 'white', kick: 'You asked', title: 'Ready-to-move or under-construction?', sticker: 0, extra: `<div style="display:flex;flex-direction:column;gap:16px;margin-top:6px">
+  <div style="display:grid;grid-template-columns:230px 1fr 1fr;gap:16px"><div></div><div style="background:${C.blue};color:#fff;border-radius:18px;padding:18px 22px;font:700 34px Montserrat,sans-serif">Ready</div><div style="background:${C.tan};color:#fff;border-radius:18px;padding:18px 22px;font:700 34px Montserrat,sans-serif">Under construction</div></div>
+  ${cmpRow('GST', 'None', '5% on the price')}${cmpRow('Price', 'Usually higher', 'Lower entry, staged payments')}${cmpRow('Risk', 'See exactly what you get', 'Delay risk: check the RERA date')}${cmpRow('Must check', 'Occupancy Certificate', 'Builder’s delivery record')}</div>
+  <p style="margin-top:30px;font:700 40px/1.3 Montserrat,sans-serif;color:${C.blue}">💬 Not sure which suits you? Reply and ask.</p>` }), ...V);
+
+const w2b = [
+  pcover({ photo: '8819155', pos: '50% 35%', kick: 'Living abroad?', title: 'Buying a home in Bengaluru from overseas', size: 96, pg: '1/7' }),
+  inner({ pg: '2/7', kick: 'Step 1', title: 'Yes, you can buy', lead: 'NRIs and OCI cardholders can buy homes and commercial property in India.', note: 'Not allowed without special approval: agricultural land, plantations and farmhouses.' }),
+  inner({ pg: '3/7', kick: 'Step 2', title: 'Pay the right way', visual: bullets(['From your NRE, NRO or FCNR account', 'Or by inward remittance through a bank', 'Never in cash or foreign currency notes']) }),
+  inner({ pg: '4/7', kick: 'Step 3', title: 'Home loans are available', lead: 'Indian banks offer home loans to NRIs. Keep your overseas income documents and PAN ready.' }),
+  inner({ pg: '5/7', kick: 'Step 4', title: 'Can’t fly in to sign?', lead: 'A registered Power of Attorney lets a trusted person complete the registration for you.', note: 'A PoA signed abroad usually needs attestation at the Indian embassy or consulate.' }),
+  inner({ pg: '6/7', kick: 'Step 5', title: 'The checks stay the same', visual: bullets(['K-RERA registration', 'Final e-khata', 'Clear title and encumbrance certificate', 'Carpet area and an all-inclusive cost sheet']) }),
+  cta({ pg: '7/7', title: 'Your team on the ground.', lead: 'Video site visits, document checks and updates in your time zone. Free for buyers.', button: 'DM us “NRI”' }),
+];
+w2b.forEach((h, i) => add(`w2-06-dec18-carousel-nri-guide-${i + 1}.png`, h, ...F));
+
+add('w2-07-dec19-reel-north-bangalore-cover.png', preel({ photo: '39456780', pos: '50% 45%', title: 'North Bangalore in 30 seconds', size: 104, sub: 'Area guide: who it suits, and what to check.' }), ...V);
+
+const docs = [
+  ['K-RERA registration', 'Project number, approved plan and the possession date the builder has committed to.'],
+  ['Title deed and legal opinion', 'Who owns the land, and is the ownership chain clean for 30 years? A lawyer’s title report tells you.'],
+  ['Encumbrance Certificate (EC)', 'Shows whether the property has a loan or a legal claim against it.'],
+  ['e-khata', 'Needed to register. Check that it is a final e-khata, and whether it is A-khata or B-khata.'],
+  ['Plan sanction', 'Approval from the planning authority, plus the commencement certificate. What is built must match the plan.'],
+  ['Occupancy Certificate (OC)', 'For ready homes: proof the building is complete and approved for living.'],
+  ['Land conversion order', 'If the land was once farmland, it must be officially converted for residential use.'],
+];
+const w2c = [
+  pcover({ photo: '8293651', pos: '50% 50%', kick: 'Save this before you pay a token', title: '7 documents to check before you buy', size: 100, pg: '1/9' }),
+  ...docs.map(([t, l], i) => inner({ pg: `${i + 2}/9`, kick: `Document ${i + 1} of 7`, title: t, lead: l, visual: `<div style="margin-top:20px">${icon("doc", 320)}</div>` })),
+  cta({ pg: '9/9', title: 'Too much paperwork?', lead: 'We go through every document with you, before you pay anything. Free for buyers.', button: 'DM us “DOCS”' }),
+];
+w2c.forEach((h, i) => add(`w2-08-dec20-carousel-documents-${i + 1}.png`, h, ...F));
+
+add('w2-09-dec20-story-priorities-poll.png', pstory({ photo: '8819146', pos: '50% 40%', kick: 'Weekend question', title: 'What matters most in your next home?', sticker: 0, extra: opts(['The commute', 'Good schools nearby', 'Future value'], true, 'Reply with A, B or C') }), ...V);
+
+add('w2-10-dec21-story-shortlist.png', story({ kick: 'Planning to buy in 2027?', title: 'Get a free shortlist of homes that fit you.', lead: 'Tell us your budget, office and must-haves. We will send 3 to 5 options from trusted builders.', sticker: 0, extra: `<div style="margin-top:30px;background:#fff;color:${C.blue};border-radius:24px;padding:34px 40px;font:700 50px/1.2 Montserrat,sans-serif">💬 Reply “SHORTLIST”</div><p style="margin-top:20px;font-size:34px;color:#c8d2e2">No fees for buyers. Ever.</p>` }), ...V);
+
 (async () => {
   const b = await chromium.launch();
   const ctx = await b.newContext({ deviceScaleFactor: 1 });
   const pg = await ctx.newPage();
-  for (const s of S) {
+  const ONLY = process.env.ONLY;
+  for (const s of S.filter(x => !ONLY || x.file.startsWith(ONLY))) {
     await pg.setViewportSize({ width: s.w, height: s.h });
     await pg.setContent(s.html, { waitUntil: 'networkidle' });
     await pg.evaluate(() => document.fonts.ready);

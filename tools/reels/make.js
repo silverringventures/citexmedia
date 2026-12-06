@@ -250,7 +250,89 @@ function render(t){
 }`
 };
 
-const REELS = { commute, carpet, why, pov };
+// ---------------- REEL 5: true cost of a ₹1.5 Cr home (16 Dec) ----------------
+const COST = [['Base price', '₹1,50,00,000', 0], ['GST (5%, under construction)', '+ ₹7,50,000', 7.5], ['Stamp duty + registration (about 7%)', '+ ₹10,50,000', 10.5], ['Maintenance deposit, legal, misc.', '+ ₹2,50,000', 2.5]];
+const truecost = {
+  name: 'dec16-reel-true-cost', dur: 26.5,
+  html: () => `
+  <div class="L full" id="p1" style="overflow:hidden"><img class="ph" id="p1i" src="${PH('7045915')}"><div class="shade"></div></div>
+  <div class="L t h big" id="a1" style="top:640px">Your dream flat costs ₹1.5 Cr.</div>
+  <div class="L t h big acc" id="a2" style="top:980px">Your bank account will see more.</div>
+
+  <div class="L t sm acc" id="b0" style="top:300px">What you actually pay</div>
+  <div class="L t" id="rc" style="top:400px;background:#fff;color:#0A2342;border-radius:30px;padding:50px 50px 40px;box-shadow:0 30px 80px rgba(0,0,0,.4)">
+    ${COST.map(([k, v], i) => `<div id="r${i}" style="display:flex;justify-content:space-between;gap:30px;align-items:baseline;padding:26px 0;border-bottom:3px dashed #d9dde3;opacity:0"><span style="font:600 38px/1.25 Inter;max-width:470px">${k}</span><span style="font:800 44px Montserrat;white-space:nowrap;color:${i ? '#3E6CB0' : '#0A2342'}">${v}</span></div>`).join('')}
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding-top:34px"><span style="font:800 46px Montserrat">Total</span><span style="font:800 72px Montserrat">₹<span id="tot">1.50</span> Cr</span></div>
+  </div>
+  <div class="L t sm" id="b9" style="top:1500px;font-size:30px;color:rgba(255,255,255,.7)">Illustrative. Karnataka rates; check current figures for your deal.</div>
+
+  <div class="L t h mid" id="c1" style="top:420px">Plan for about</div>
+  <div class="L t h" id="c2" style="top:540px;font-size:260px;line-height:1">14%</div>
+  <div class="L t h mid" id="c3" style="top:830px">on top of the base price.</div>
+  <div class="L t sm acc" id="c4" style="top:1120px">Buying ready-to-move? No GST, but check the Occupancy Certificate.</div>
+
+  <div class="L t h mid" id="e1" style="top:520px">Always ask for the all-inclusive cost sheet. In writing.</div>
+  <div class="L t" id="e2" style="top:1060px"><div class="pill">Comment COST</div><div class="sm" style="margin-top:28px">and we'll send you our cost checklist.</div></div>
+  ${endCard('end')}`,
+  js: `
+function render(t){
+  vis('p1',t,0,3.8,{dy:0,fade:.01}); kb('p1i',t,0,3.8,1.0,1.1);
+  vis('a1',t,.15,3.8); vis('a2',t,1.5,3.8);
+  vis('b0',t,3.9,13.9); vis('rc',t,4.0,13.9,{dy:80,fade:.5}); vis('b9',t,6,13.9);
+  const st=[4.6,6.4,8.4,10.4]; const add=[0,7.5,10.5,2.5]; let tot=150;
+  for(let i=0;i<4;i++){ E('r'+i).style.opacity=ease((t-st[i])/.4); tot+=add[i]*ease((t-st[i]-.3)/1.1); }
+  E('tot').textContent=(tot/100).toFixed(2);
+  vis('c1',t,14.0,19.9); vis('c2',t,14.4,19.9,{dy:0}); vis('c3',t,15.0,19.9); vis('c4',t,16.6,19.9);
+  E('c2').style.transform='scale('+(0.7+0.3*ease((t-14.4)/.5))+')'; E('c2').style.transformOrigin='0 50%';
+  vis('e1',t,20.0,23.9); vis('e2',t,20.8,23.9);
+  vis('end',t,23.9,999,{dy:0,fade:.4});
+}`
+};
+
+// ---------------- REEL 6: North Bangalore in 30 seconds (19 Dec) ----------------
+const north = {
+  name: 'dec19-reel-north-bangalore', dur: 28,
+  html: () => `
+  <div class="L full" id="p1" style="overflow:hidden"><img class="ph" id="p1i" src="${PH('39456780')}" style="object-position:50% 45%"><div class="shade"></div></div>
+  <div class="L t h" id="a0" style="top:560px;font-size:44px;color:#a9bddd">Area guide</div>
+  <div class="L t h big" id="a1" style="top:640px">North Bangalore</div>
+  <div class="L t h big acc" id="a2" style="top:770px">in 30 seconds</div>
+
+  <div class="L t h mid" id="b0" style="top:240px">Hebbal to the airport</div>
+  <div class="L" id="mp" style="left:90px;top:420px;width:900px;height:1100px">
+    <svg width="900" height="1100" viewBox="0 0 900 1100" font-family="Inter">
+      <circle cx="450" cy="950" r="130" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.4)" stroke-width="4" stroke-dasharray="12 10"/>
+      <circle cx="450" cy="950" r="14" fill="#fff"/><text x="450" y="1010" text-anchor="middle" font-size="30" font-weight="600" fill="rgba(255,255,255,.8)">City centre</text>
+      <path id="rt" d="M450 940 L470 720 L520 520 L560 300 L600 110" fill="none" stroke="#7fa3dd" stroke-width="14" stroke-linecap="round" stroke-dasharray="1000" stroke-dashoffset="1000"/>
+      ${[[470, 720, 'Hebbal', 'Manyata Tech Park nearby'], [520, 520, 'Yelahanka', 'Established, greener suburb'], [560, 300, 'Devanahalli', 'Aerospace & IT parks'], [600, 110, 'Kempegowda Airport', '']].map(([x, y, n, s], i) => `<g id="pin${i}" opacity="0"><circle cx="${x}" cy="${y}" r="${i === 3 ? 26 : 20}" fill="${i === 3 ? '#fff' : '#3E6CB0'}" stroke="#0A2342" stroke-width="6"/><text x="${x - 44}" y="${y + 4}" text-anchor="end" font-size="42" font-weight="800" fill="#fff">${n}</text>${s ? `<text x="${x - 44}" y="${y + 50}" text-anchor="end" font-size="30" font-weight="500" fill="#a9bddd">${s}</text>` : ''}</g>`).join('')}
+      <g id="plane" opacity="0" transform="translate(640 80)"><path d="M0 20 L60 0 L66 8 L30 26 L44 50 L36 54 L18 32 L4 38 Z" fill="#fff"/></g>
+    </svg></div>
+
+  <div class="L t" id="c0" style="top:300px"><div class="sm acc">Why buyers look here</div></div>
+  ${['Close to the airport, plus aerospace and IT parks', 'Manyata Tech Park is a short drive away', 'Newer projects and larger homes for the budget'].map((x, i) => `<div class="L t" id="c${i + 1}" style="top:${440 + i * 260}px;display:flex;gap:34px;align-items:flex-start"><div style="flex:none;width:96px;height:96px;border-radius:50%;background:#3E6CB0;display:grid;place-items:center;font:800 54px Montserrat">✓</div><div class="h" style="font-size:60px;padding-top:4px">${x}</div></div>`).join('')}
+
+  <div class="L t" id="d0" style="top:300px"><div class="sm acc">Check before you buy</div></div>
+  ${['Peak-hour traffic at the Hebbal flyover', 'Water source and supply for the project', 'Airport metro targets 2027. It is not running yet'].map((x, i) => `<div class="L t" id="d${i + 1}" style="top:${440 + i * 260}px;display:flex;gap:34px;align-items:flex-start"><div style="flex:none;width:96px;height:96px;border-radius:50%;background:#fff;color:#0A2342;display:grid;place-items:center;font:800 58px Montserrat">!</div><div class="h" style="font-size:60px;padding-top:4px">${x}</div></div>`).join('')}
+
+  <div class="L t h mid" id="e1" style="top:520px">Want the projects worth seeing here?</div>
+  <div class="L t" id="e2" style="top:900px"><div class="pill">Comment NORTH</div><div class="sm" style="margin-top:28px">and we'll DM you our shortlist.</div></div>
+  ${endCard('end')}`,
+  js: `
+function render(t){
+  vis('p1',t,0,3.8,{dy:0,fade:.01}); kb('p1i',t,0,3.8,1.0,1.12);
+  vis('a0',t,.1,3.8); vis('a1',t,.3,3.8); vis('a2',t,1.4,3.8);
+  vis('b0',t,3.9,10.9); vis('mp',t,3.9,10.9,{dy:0,fade:.4});
+  E('rt').style.strokeDashoffset=1000*(1-ease((t-4.4)/3.6));
+  [4.9,6.0,7.1,8.2].forEach((a,i)=>E('pin'+i).setAttribute('opacity',ease((t-a)/.4)));
+  const pp=ease((t-8.4)/1.6); E('plane').setAttribute('opacity',pp>0?Math.min(1,pp*3):0); E('plane').setAttribute('transform','translate('+(560+200*pp)+' '+(140-120*pp)+') rotate(-20)');
+  vis('c0',t,11.0,16.9); for(let i=1;i<=3;i++) vis('c'+i,t,11.3+(i-1)*1.3,16.9,{dy:40});
+  vis('d0',t,17.0,22.9); for(let i=1;i<=3;i++) vis('d'+i,t,17.3+(i-1)*1.3,22.9,{dy:40});
+  vis('e1',t,23.0,25.4); vis('e2',t,23.6,25.4);
+  vis('end',t,25.4,999,{dy:0,fade:.4});
+}`
+};
+
+const REELS = { commute, carpet, why, pov, truecost, north };
 (async () => {
   const [, , which, mode, times] = process.argv;
   const R = REELS[which];
