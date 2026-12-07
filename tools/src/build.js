@@ -440,6 +440,12 @@ const w3a = [
 w3a.forEach((h, i) => add(`w3-01-dec22-carousel-east-corridor-${i + 1}.png`, h, ...F));
 
 
+// ---- East Bangalore stories (no project named; RERA-safe) ----
+add('w3-02-dec16-story-east-poll.png', story({ bg: 'white', kick: 'Quick question', title: 'Would you consider a home in East Bangalore?', sticker: 0, extra: opts(['Yes, Whitefield side', 'Yes, towards Hoskote', 'Not my area'], false, 'Reply with A, B or C') }), ...V);
+add('w3-03-dec18-story-east-facts.png', pstory({ photo: '32355381', pos: '50% 40%', kick: 'East Bangalore, in 3 facts', title: 'Why buyers are looking east', sticker: 0, extra: steps(['The Purple Line metro already runs to Whitefield.', 'STRR and the Chennai expressway start near Hoskote.', 'Newer projects, larger homes for the budget.'], true) }), ...V);
+add('w3-04-dec19-story-east-list.png', story({ kick: 'East Bangalore list', title: 'Looking for a home in Whitefield or Hoskote?', sticker: 0, extra: `<div style="background:#fff;color:${C.blue};border-radius:28px;padding:40px 44px;font:700 52px/1.2 Montserrat,sans-serif">💬 Reply EAST to this story.</div><p style="margin-top:26px;font-size:38px;color:#c8d2e2">We'll send you K-RERA registered options in the corridor first. Free for buyers.</p>` }), ...V);
+add('w3-05-dec21-story-guide-tomorrow.png', pstory({ photo: '32355381', pos: '50% 60%', kick: 'Tomorrow, 7 PM', title: 'Whitefield to Hoskote, explained.', lead: 'Connectivity, who it suits and the honest checks. Turn on post notifications 🔔', sticker: 0 }), ...V);
+
 // ================= LAUNCH KIT (unscheduled; data in launch/launch.json) =================
 const L = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'launch', 'launch.json'), 'utf8'));
 const ph = (v, label) => v ? v : `[${label}]`;
